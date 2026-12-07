@@ -1,6 +1,5 @@
 ![Remo: mensualidades y torniquete para gimnasios](/banner.png)
 
-# Remo
 
 Sistema de escritorio para gimnasios. Lleva los socios y sus mensualidades, y abre el torniquete con la cédula. Todo corre en el PC del gimnasio, sin depender de internet.
 
