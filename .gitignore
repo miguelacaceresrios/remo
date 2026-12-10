@@ -1,0 +1,39 @@
+# --- Datos reales: NUNCA al repo (Ley 1581 de 2012) ---
+*.bak
+*.mdf
+*.ldf
+*.fdb
+*.gdb
+*.mdb
+*.accdb
+*.db
+*.sqlite
+*.sql
+/legacy_dump/
+/data/real/
+*.csv
+
+# Permitir SOLO data anónima de ejemplo
+!data/sample_anon*.csv
+
+# Secretos / config
+.env
+.env.*
+*.config
+appsettings*.json
+
+# Entornos / dependencias
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+
+# SO / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
