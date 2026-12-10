@@ -9,7 +9,10 @@
 *.db
 *.sqlite
 *.sql
+*.ugo
+*.ldb
 /legacy_dump/
+/coloso_backup/
 /data/real/
 *.csv
 

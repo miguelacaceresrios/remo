@@ -16,15 +16,25 @@
 | Git | Instalado vía winget — `C:\Program Files\Git\cmd\git.exe` (v2.56.1) |
 | Motores de BD como servicio | **NINGUNO detectado** (ni SQL Server, MySQL, Firebird, Postgres) |
 
-### Pista importante sobre Coloso
-No hay servicio de BD corriendo en esta máquina. Coloso probablemente:
-- usa una **BD de archivo** (Access `.mdb/.accdb`, Firebird `.fdb`, SQLite `.db`), o
-- la data está en **otro equipo** de la red.
+### Coloso — IDENTIFICADO ✅
+| Campo | Valor |
+|---|---|
+| Instalación | `D:\Coloso\` (disco **D:**, no C:) |
+| Ejecutable | `D:\Coloso\Colosoold.exe` (y `Coloso.exe`) — app **VB6** (`.ocx`: MSCHRT20, RelMM) |
+| Motor BD | **Microsoft Access / JET 3.5** (`MSJET35.DLL`, `VBAJET32.DLL`) |
+| **BD viva** | **`D:\Coloso\COLOSO.ugo`** (12,76 MB) = un `.mdb` de Access con extensión cambiada |
+| Lock | `COLOSO.ldb` presente ⇒ la app estaba abierta al copiar |
+| Plantilla original | `D:\Coloso\Paquete\colosoOri.mdb` (vacía, 2007) |
+| Config torniquete | Sin `.ini/.config` → probablemente dentro de la BD o embebida en el `.exe` |
 
-👉 Pendiente en el gym: localizar el archivo de BD y confirmar motor/versión.
-```powershell
-Get-ChildItem C:\ -Recurse -ErrorAction SilentlyContinue -Include *.mdf,*.fdb,*.gdb,*.mdb,*.accdb,*.db,*.sqlite,*.bak
-```
+### Backup realizado
+- Carpeta: `D:\coloso_backup\coloso_2026-12-10_1102\` (LOCAL, gitignoreado, **nunca al repo**)
+- `COLOSO.ugo` verificado byte-a-byte. `SHA256: 524621F122F9C53EBF56867EBFEF6CFBDF295681E87FA22033C089B5656C5B29`
+- Sistema completo: 1.455 archivos, 253,9 MB.
+
+👉 Siguiente paso en casa: abrir `COLOSO.ugo` como Access (copiar a `.mdb` y abrir con driver ACE/JET)
+para leer el schema real y rellenar la sección 3 de `LEGACY_CONTEXT.md`.
+Para copia 100% consistente: cerrar Coloso y re-copiar en frío.
 
 ---
 
