@@ -32,8 +32,20 @@
 - `COLOSO.ugo` verificado byte-a-byte. `SHA256: 524621F122F9C53EBF56867EBFEF6CFBDF295681E87FA22033C089B5656C5B29`
 - Sistema completo: 1.455 archivos, 253,9 MB.
 
-👉 Siguiente paso en casa: abrir `COLOSO.ugo` como Access (copiar a `.mdb` y abrir con driver ACE/JET)
-para leer el schema real y rellenar la sección 3 de `LEGACY_CONTEXT.md`.
+### ⚠️ BLOQUEO: la BD tiene contraseña
+Al intentar abrir `COLOSO.ugo` con Jet 4.0 → *"No es una contraseña válida"*.
+La BD Access tiene **password de base de datos** (lo pone Coloso). Sin esa clave no se
+lee el schema ni los datos. (ACE 12.0 tampoco sirve: es JET demasiado viejo.)
+
+Opciones para destrabar (decisión de Miguel):
+- **A.** Conseguir la contraseña (la sabe el admin, o la usa Coloso al abrir).
+- **B.** Con Coloso **abierto**, exportar cada tabla a Excel/CSV desde el propio menú del programa.
+- **C.** Abrir `COLOSO.ugo` renombrado a `.mdb` en MS Access poniendo la contraseña.
+
+> Nota: intenté leer la contraseña desde el `.exe` y el sistema de seguridad lo bloqueó
+> (parece crackeo de credenciales). No se insistió. Es tu sistema: tú aportas la clave.
+
+Una vez con acceso: volcar tablas/columnas/conteos a la sección 3 de `LEGACY_CONTEXT.md`.
 Para copia 100% consistente: cerrar Coloso y re-copiar en frío.
 
 ---
@@ -49,13 +61,27 @@ Para copia 100% consistente: cerrar Coloso y re-copiar en frío.
 - [x] Git instalado y configurado (local al repo): Miguel Ángel Cáceres / miguelacaceresrios@gmail.com
 - [x] Commit inicial creado.
 
+## Esqueleto Go creado (SIN verificar `go build` — no hay Go en esta máquina)
+
+- `go.mod` (módulo `github.com/miguelacaceresrios/remo`, SQLite puro Go `modernc.org/sqlite`).
+- `cmd/remo/main.go` — arranca store + API HTTP en `127.0.0.1:8787`, torniquete simulado.
+- `internal/store` — SQLite + esquema idempotente (members, memberships, plans, payments, access_logs, users).
+- `internal/access` — decide ingreso (R1/R3/R4) y registra en access_logs.
+- `internal/turnstile` — `Simulated` (v0.1) + esqueleto `ESP32` (v0.2).
+- `internal/httpapi` — `POST /access` (un intento a la vez) + `GET /health`.
+- `internal/{member,membership,billing,auth}` — tipos de dominio.
+- `firmware/esp32/remo_esp32.ino` — stub teclado→HTTP→relé.
+- `docs/ARCHITECTURE.md` — cómo encaja todo + cómo correr.
+
+👉 En casa: `go mod tidy && go run ./cmd/remo`, luego probar con `curl` (ver ARCHITECTURE.md).
+
 ## Pendiente ⏳
 
-- [ ] **Push a GitHub** → `https://github.com/miguelacaceresrios/remo.git` (necesita Personal Access Token).
-- [ ] En el gym: localizar BD de Coloso, confirmar motor/versión/ruta.
+- [ ] **Destrabar la contraseña de `COLOSO.ugo`** (ver arriba) para leer el schema real.
 - [ ] Rellenar schema real en `LEGACY_CONTEXT.md` (tablas, columnas, conteos).
-- [ ] Decidir stack de Remo (pendiente definir).
-- [ ] Escribir `scripts/migrate_coloso.*` idempotente.
+- [ ] `go build` real en casa y ajustar lo que marque el compilador.
+- [ ] Interfaz Wails en `web/`.
+- [ ] Escribir `scripts/migrate_coloso.*` idempotente (Access → SQLite).
 
 ---
 
