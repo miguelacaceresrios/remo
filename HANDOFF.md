@@ -64,8 +64,32 @@ Crear el token en: GitHub → Settings → Developer settings → Personal acces
 
 ---
 
+## Stack real del proyecto (definido en el README remoto)
+
+| Parte | Tecnología |
+|---|---|
+| Servicio y lógica | **Go** |
+| Base de datos | **SQLite** |
+| Ventana de escritorio | **Wails** (HTML + CSS) |
+| Torniquete | **ESP32 + relé** |
+| Sistema | Windows |
+
+Estructura prevista (del README): `cmd/remo/`, `internal/{member,membership,billing,access,turnstile,auth,store,httpapi}/`, `web/`, `firmware/esp32/`, `docs/`.
+Flujo de ingreso: `teclado → ESP32 → Remo → relé → torniquete`.
+
+> OJO: la carpeta `scripts/` y `data/` que creamos son auxiliares para la migración;
+> no están en la estructura oficial del README. Reubicar la migración en `docs/` o
+> `internal/store/` cuando se decida.
+
+## El repo remoto YA existía
+
+GitHub `remo` tenía historial propio (README real + `banner.png`, 5 commits).
+Se hizo **merge** (`--allow-unrelated-histories`, README remoto gana) en vez de forzar,
+para no borrar nada. Commit de merge local listo; falta el push.
+
 ## Decisiones tomadas
 
 - Data real **nunca** al repo (Ley 1581 de 2012). Desarrollo contra `sample_anon`.
 - Commits a nombre de Miguel, sin co-autoría ni firmas de herramientas.
 - Git instalado de forma permanente en el PC del gym (se seguirá trabajando aquí).
+- README oficial = el que ya estaba en GitHub (stack Go/SQLite/Wails/ESP32).
