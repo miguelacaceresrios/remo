@@ -1,30 +1,66 @@
-# Remo
+![Remo: mensualidades y torniquete para gimnasios](/banner.png)
 
-Sistema de gestión para gimnasio: afiliados, membresías, pagos y control de acceso.
-Reemplaza al sistema heredado **Coloso**.
 
-## Estado
+Sistema de escritorio para gimnasios. Lleva los socios y sus mensualidades, y abre el torniquete con la cédula. Todo corre en el PC del gimnasio, sin depender de internet.
 
-En desarrollo. Migración de datos desde Coloso en curso.
+> **Estado:** en diseño. Todavía no hay una versión para instalar.
 
-## Estructura
+## Qué hace
+
+- **Ingreso:** el socio digita su cédula y pasa si está al día. Recepción ve su foto y, si no pasa, el motivo.
+- **Mensualidades:** planes, renovaciones y congelaciones. Pagar antes no quita días.
+- **Caja:** los pagos no se borran; se anulan con motivo y usuario.
+- **Historial:** quién entró, a quién se le negó el paso y por qué.
+
+## Cómo funciona el ingreso
+
+```
+teclado → ESP32 → Remo → relé → torniquete
+```
+
+1. El socio digita la cédula en el teclado conectado al ESP32.
+2. Remo revisa la mensualidad y responde.
+3. Si puede pasar, el ESP32 abre el torniquete una sola vez.
+4. El ingreso se registra cuando el torniquete gira.
+
+Se atiende un intento a la vez, sin cola y sin reintentos de apertura. Las solicitudes repetidas se descartan, y el propio ESP32 se niega a abrir dos veces por el mismo intento.
+
+## Stack
+
+| Parte | Tecnología |
+|---|---|
+| Servicio y lógica | Go |
+| Base de datos | SQLite |
+| Ventana de escritorio | Wails, HTML y CSS |
+| Torniquete | ESP32 y relé |
+| Sistema | Windows |
+
+## Estructura prevista
 
 ```
 remo/
-├── data/
-│   └── sample_anon.csv      # datos FALSOS para desarrollo (los reales nunca se versionan)
-├── scripts/
-│   └── migrate_coloso.*     # migración idempotente Coloso -> Remo
-├── LEGACY_CONTEXT.md        # estructura y reglas del sistema heredado (sin datos reales)
-└── README.md
+├── cmd/remo/          arranque y servicio de Windows
+├── internal/
+│   ├── member/        socios
+│   ├── membership/    planes y vigencias
+│   ├── billing/       pagos y caja
+│   ├── access/        decide quién entra
+│   ├── turnstile/     torniquete simulado y ESP32
+│   ├── auth/          usuarios y auditoría
+│   ├── store/         SQLite y copias de seguridad
+│   └── httpapi/       comunicación con la ventana
+├── web/               interfaz
+├── firmware/esp32/    teclado y relé
+└── docs/
 ```
 
-## Reglas de datos
+## Ruta
 
-- Los datos reales (cédulas de clientes) **no entran al repositorio**. Ver `.gitignore`.
-- El desarrollo se hace contra `data/sample_anon.*` (datos falsos).
-- Tratamiento de datos personales conforme a la Ley 1581 de 2012 (Colombia).
+- [ ] **v0.1** Socios, planes, pagos y torniquete simulado
+- [ ] **v0.2** ESP32 y torniquete real
+- [ ] **v0.3** Caja, reportes, copias de seguridad e importación desde Excel o CSV
+- [ ] **v1.0** Instalador y manual
 
-## Desarrollo
+## El nombre
 
-Pendiente: stack, instalación y comandos.
+*Regalecus glesne* es el pez remo.
