@@ -49,3 +49,7 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Notas del PC del gimnasio: solo en local
+HANDOFF.md
+LEGACY_CONTEXT.md
