@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go build -o remo.exe ./cmd/remo
+      - run: ./remo.exe -datos datos importar data/sample_anon.csv
+
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: test -z "$(gofmt -l .)"
+      - run: go test -race ./...
+      # Vuelve a bajar todo y compara con sum.golang.org.
+      - run: rm go.sum && go mod tidy && git diff --exit-code go.mod go.sum
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...

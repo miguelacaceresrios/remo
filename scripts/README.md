@@ -1,9 +1,5 @@
 # scripts/
 
-Scripts de migración Coloso → Remo.
+La migración ya no necesita un script aparte: Remo importa un CSV (`remo importar`, ver el README).
 
-- `migrate_coloso.*` — migración **idempotente** (re-ejecutable sin duplicar).
-  Pendiente de escribir una vez se confirme el motor de BD de Coloso.
-
-Regla: los scripts leen de `data/sample_anon.*` en desarrollo.
-Nunca commitear dumps ni data real (ver `.gitignore`).
+Para Coloso, exporta las tablas a Excel o CSV desde su propio menú (opción B de `LEGACY_CONTEXT.md`). Los archivos con datos reales nunca van al repo.

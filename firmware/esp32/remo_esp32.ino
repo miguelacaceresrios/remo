@@ -9,6 +9,7 @@
 //      mientras haya uno en curso.
 //
 // Pendiente (v0.2): completar WiFi, parseo JSON y lectura real del teclado.
+// OJO: Remo v0.1 solo escucha en 127.0.0.1 y no expone esta ruta; ver docs/ARCHITECTURE.md.
 // Este archivo fija el esqueleto y los pines; NO está probado en hardware.
 
 #include <WiFi.h>
