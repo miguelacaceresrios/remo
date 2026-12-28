@@ -7,6 +7,11 @@
 *.mdb
 *.accdb
 *.db
+*.db-wal
+*.db-shm
+*.db.tmp
+/fotos/
+/copias/
 *.sqlite
 *.sql
 *.ugo
@@ -24,6 +29,10 @@
 .env.*
 *.config
 appsettings*.json
+
+# Ejecutables
+/remo
+*.exe
 
 # Entornos / dependencias
 node_modules/
